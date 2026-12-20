@@ -2,6 +2,9 @@
 
     <PropertyGroup>
         <TargetFramework>net7.0</TargetFramework>
+        <!-- WES-89: shared 4 GB wesaam-host-1. Workstation GC + ConserveMemory return memory to the OS;
+             Server GC (the ASP.NET default) keeps a heap per core and holds freed memory. -->
+        <ServerGarbageCollection>false</ServerGarbageCollection>
         <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
         <DockerDefaultTargetOS>Linux</DockerDefaultTargetOS>
@@ -54,4 +57,7 @@
       <_ContentIncludedByDefault Remove="block-cookie-consent\_metadata\verified_contents.json" />
     </ItemGroup>
 
+    <ItemGroup>
+        <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+    </ItemGroup>
 </Project>
