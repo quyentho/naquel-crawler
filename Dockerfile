@@ -1,5 +1,12 @@
 ﻿FROM mcr.microsoft.com/dotnet/aspnet:7.0 AS base
-RUN apt-get update && apt-get install -y xorg openbox libnss3 libasound2
+# The .NET 7 images are Debian 11 (bullseye). Its LTS ended in Aug 2026 and the packages moved to
+# archive.debian.org, so apt-get on deb.debian.org now 404s (WES-89).
+RUN sed -i -e 's#http://deb.debian.org/debian-security#http://archive.debian.org/debian-security#' \
+           -e 's#http://deb.debian.org/debian#http://archive.debian.org/debian#' /etc/apt/sources.list \
+    && sed -i '/bullseye-updates/d' /etc/apt/sources.list \
+    && apt-get -o Acquire::Check-Valid-Until=false update \
+    && apt-get install -y --no-install-recommends xorg openbox libnss3 libasound2 \
+    && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 EXPOSE 80
 EXPOSE 443
